@@ -3,6 +3,7 @@
 **Ngày bổ sung:** 18/10/2026, Asia/Saigon.  
 **Rà soát hoàn thiện tài liệu:** 20/10/2026, Asia/Saigon; không phát sinh kết quả chạy lab từ lần rà soát.  
 **Trạng thái 23/10/2026:** INT-03 đạt ở mức thiết kế/bàn giao; INT-04/05/06/09/11 chưa nghiệm thu.  
+**Trạng thái 21/12/2026:** INT-05 chốt kỹ thuật có follow-ups và bàn giao baseline cho INT-06. [Báo cáo Sprint 5](sprint-reports/sprint-05-report.md).  
 **Nguồn phạm vi:** [Roadmap](enterprise-network-design-implementation-roadmap.md), [Architecture](network-architecture.md), [IP Plan](ip-addressing-plan.md), [bàn giao Sprint 02](sprint-reports/sprint-02-report.md).
 
 ## 1. Đích cuối và nguyên tắc kế thừa
@@ -39,7 +40,7 @@ Người thực hành triển khai và cung cấp output thật; agent hỗ tr�
 
 ## 3. INT-04 — Một topology chung có Campus và WAN, cuối Sprint 4
 
-**Nghiệm thu kỹ thuật 07/11/2026: ĐẠT có follow-ups**, theo [báo cáo Sprint4](sprint-reports/sprint-04-report.md) và [restore ZIP cuối](test-results/sprint-04-final-restore-2026-11-07.md). Campus/WAN/Branch chung 17 node/21 network, BGP/failure/recovery/transport và hồi quy đạt. Startup BGP sau import đã được lưu và restart đối chiếu, quy trình được ghi rõ; đo convergence/loss và lỗi IOL kế thừa giữ follow-up. Các trạng thái 23/10 ở phần lịch sử phản ánh mốc trước triển khai. INT-05/06/09/11 chưa nghiệm thu.
+**Nghiệm thu kỹ thuật 07/11/2026: ĐẠT có follow-ups**, theo [báo cáo Sprint4](sprint-reports/sprint-04-report.md) và [restore ZIP cuối](test-results/sprint-04-final-restore-2026-11-07.md). Campus/WAN/Branch chung 17 node/21 network, BGP/failure/recovery/transport và hồi quy đạt. Startup BGP sau import đã được lưu và restart đối chiếu, quy trình được ghi rõ; đo convergence/loss và lỗi IOL kế thừa giữ follow-up. Các trạng thái 23/10 ở phần lịch sử phản ánh mốc trước triển khai.
 
 **Phụ thuộc:** INT-03 đạt; thực hiện trong NET-401–404, trước INT-05.
 
@@ -57,6 +58,8 @@ Người thực hành triển khai và cung cấp output thật; agent hỗ tr�
 
 ## 4. INT-05 — HQ đi qua firewall/Edge, cuối Sprint 5
 
+**Nghiệm thu kỹ thuật 21/12/2026 · CLOSED WITH FOLLOW-UPS.** Người thực hành xác nhận chốt. Đã kiểm HQ → FW1/PAT → INET, policy ACL trên hai Core, HTTP DMZ từ HQ và INET, lưu lượng bị chặn và failover/recovery. Bản restore riêng có 22 node/25 bridge, qua cold reboot và kiểm lại chức năng. Giới hạn gồm gián đoạn chiều về khi T04 down, FW1 là điểm lỗi đơn và bootstrap cần thiết sau import. [Báo cáo Sprint 5](sprint-reports/sprint-05-report.md) · [CP7](test-results/sprint-05-cp7-validation.md).
+
 **Phụ thuộc:** INT-04 đạt; thực hiện NET-501–504, phải đạt trước kiểm thử VPN tích hợp Sprint6.
 
 **Việc bắt buộc:**
@@ -72,6 +75,8 @@ Người thực hành triển khai và cung cấp output thật; agent hỗ tr�
 **Nếu chưa đạt:** không dùng ping giữa VPN endpoint hoặc cấu hình crypto để tuyên bố HQ đã có kết nối liên site hoàn chỉnh.
 
 ## 5. INT-06 — HQ và cả hai Branch liên thông qua VPN, cuối Sprint 6
+
+**Trạng thái 21/12/2026 · PLANNED.** Dùng bản restore Sprint 5 đã kiểm và traffic matrix hiện hành làm baseline. [Bàn giao Sprint 5](sprint-reports/sprint-05-report.md#tiếp-nhận-sprint-6).
 
 **Phụ thuộc:** INT-05 đạt; là điều kiện bắt buộc đóng phần tích hợp mạng HQ/WAN/Security/Branch và bắt đầu nghiệm thu dịch vụ liên site Sprint7.
 

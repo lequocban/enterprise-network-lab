@@ -9,7 +9,9 @@ Lab mạng doanh nghiệp trên **EVE-NG Community 6.2**, thực hành switching
 - Security: ASAv, DMZ, ACL/NAT và Site-to-Site VPN.
 - Services/Operations: Alpine, DHCP/DNS/NTP/Syslog, monitoring và automation.
 
-**Sprint 4 chốt kỹ thuật 07/11/2026, CLOSED WITH FOLLOW-UPS:** Campus/WAN/Branch chạy trong lab tích hợp 17 node/21 network; BGP primary/backup, failure/recovery và restore ZIP cuối đã kiểm. Xem [báo cáo Sprint 4](docs/sprint-reports/sprint-04-report.md), [BGP/failover](docs/routing/bgp-failover.md) và [ZIP bàn giao](eve-exports/sprint-04-enterprise-final-2026-11-07.zip). FW/DMZ/NAT/VPN/services thuộc các sprint tiếp theo. VPCS là endpoint test linh động.
+**Sprint 5 chốt kỹ thuật 21/12/2026 · CLOSED WITH FOLLOW-UPS.** HQ qua FW1/Edge tới Internet mô phỏng, ACL Campus, PAT và HTTP DMZ đã kiểm. Bản restore cô lập qua cold reboot 22 node. Gián đoạn chiều về khi ngắt T04 và điểm lỗi đơn FW1 được ghi trong bàn giao. [Báo cáo Sprint 5](docs/sprint-reports/sprint-05-report.md) · [Kiểm restore](docs/test-results/sprint-05-cp7-validation.md) · [Gói bàn giao](eve-exports/README.md#sprint-05--checkpoint-và-restore-cô-lập-21122026).
+
+**Sprint 4 chốt kỹ thuật 07/11/2026 · CLOSED WITH FOLLOW-UPS.** Campus/WAN/Branch chạy trong lab tích hợp 17 node/21 network. BGP primary/backup, failure/recovery và restore ZIP cuối đã kiểm. [Báo cáo Sprint 4](docs/sprint-reports/sprint-04-report.md) · [BGP/failover](docs/routing/bgp-failover.md) · [ZIP bàn giao](eve-exports/sprint-04-enterprise-final-2026-11-07.zip).
 
 ## Môi trường
 
@@ -47,10 +49,12 @@ Export Sprint01 đạt CRC/XML, đúng tám node/chín link; ZIP không nhúng c
 - Sprint 0: đóng nền tảng, follow-up theo biên bản.
 - Sprint 1: hoàn thành thực hành có follow-ups; báo cáo/config/export đã lưu local, không ghi toàn bộ test PASS hoặc DoD DONE.
 - Sprint2: [Bàn giao ngày18/10/2026](docs/sprint-reports/sprint-02-report.md): đủ bốn final running, Po1/Po11 hai member ở runtime cuối và export8 node/11 link đã kiểm tra. Các bài mất channel/Core có bằng chứng HA chức năng; [lỗi chuyển member Po1](docs/test-results/sprint-02-po1-member-check-2026-10-18.md) còn mở. ZIP chỉ chứa topology; restore và số đo thời gian HA chưa nghiệm thu đầy đủ. Không đánh dấu toàn bộ Sprint2 DONE.
-- Sprint 3–6: WAN, OSPF/BGP, firewall và VPN.
+- Sprint 3–4: sandbox routing, thiết kế tích hợp và WAN/BGP trên topology Enterprise.
+- Sprint 5: đóng INT-05 có follow-ups, gồm firewall, ACL, PAT, DMZ, failover và restore. [Báo cáo](docs/sprint-reports/sprint-05-report.md).
+- Sprint 6: kế hoạch đưa HQ và hai Branch liên thông qua VPN theo policy. [Mốc INT-06](docs/enterprise-integration-milestones.md#5-int-06--hq-và-cả-hai-branch-liên-thông-qua-vpn-cuối-sprint-6).
 - Sprint 7–9: Linux services, monitoring, automation.
 - Sprint 10–11: troubleshooting và portfolio.
 
-Baseline dùng tiếp là cấu hình và export Sprint 01, giữ ngoại lệ CEF và việc bàn giao trong báo cáo. Trước LACP Sprint 2, thêm link cùng cặp endpoint và cập nhật bảng cổng. Kế hoạch nội bộ ở `ai-agent/` được ignore.
+Baseline tiếp nhận Sprint 6 là bản restore Sprint 5. Bộ bàn giao gồm [ZIP restore dùng để chia sẻ](eve-exports/sprint-05-restore-isolated-2026-12-21-public.zip), [quy trình restore đã kiểm trên bản gốc](docs/test-results/sprint-05-cp7-validation.md) và [bootstrap Alpine](configs/servers/sprint-05/README.md). Kế hoạch nội bộ ở `ai-agent/` được ignore.
 
 Đây là lab học tập/portfolio, chưa phải hạ tầng production.

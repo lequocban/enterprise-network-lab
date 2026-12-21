@@ -1,0 +1,50 @@
+{
+  "capture_utc": "2026-11-09T13:34:01Z",
+  "lab": "/LAB-NETWORK/test_import/Enterprise-Network-Integrated.unl",
+  "nodes_running": [
+    "CORE1",
+    "CORE2",
+    "ACCESS1",
+    "ACCESS2",
+    "PC-IT",
+    "PC-HR",
+    "PC-ACC",
+    "PC-GUEST",
+    "EDGE1",
+    "EDGE2",
+    "ISP1",
+    "ISP2",
+    "INET-TEST",
+    "DMZ-WEB",
+    "FW1"
+  ],
+  "host": {
+    "version": "6.2.0-4",
+    "cpu": 12,
+    "mem": 41,
+    "swap": 0,
+    "disk": 13,
+    "iol": 4,
+    "qemu": 7,
+    "vpcs": 4
+  },
+  "console": {
+    "CORE1": {
+      "show interfaces trunk": "show interfaces trunk\n\nPort        Mode             Encapsulation  Status        Native vlan\nEt0/2       on               802.1q         trunking      99\nPo1         on               802.1q         trunking      99\nPo11        on               802.1q         trunking      99\n\nPort        Vlans allowed on trunk\nEt0/2       10,20,30,40,50,60,99\nPo1         10,20,30,40,50,60,99\nPo11        10,20,30,40,50,60,99\n\nPort        Vlans allowed and active in management domain\nEt0/2       10,20,30,40,50,60,99\nPo1         10,20,30,40,50,60,99\nPo11        10,20,30,40,50,60,99\n\nPort        Vlans in spanning tree forwarding state and not pruned\nEt0/2       10,20,30,40,50,60,99\nPo1         10,20,30,40,50,60,99\nPo11        10,20,30,40,50,60,99\nCORE1#\nCORE1#",
+      "show startup-config | include ^ip route|^track 90|standby.*track|^interface Vlan90": "track 90 interface Ethernet1/2 line-protocol\n standby 10 track 90 decrement 20\n standby 20 track 90 decrement 20\n standby 30 track 90 decrement 20\n standby 40 track 90 decrement 20\n standby 50 track 90 decrement 20\n standby 60 track 90 decrement 20\ninterface Vlan90\nip route 0.0.0.0 0.0.0.0 10.255.0.1\nCORE1#\nCORE1#"
+    },
+    "CORE2": {
+      "show interfaces trunk": "show interfaces trunk\n\nPort        Mode             Encapsulation  Status        Native vlan\nEt0/1       on               802.1q         trunking      99\nEt0/2       on               802.1q         trunking      99\nPo1         on               802.1q         trunking      99\n\nPort        Vlans allowed on trunk\nEt0/1       10,20,30,40,50,60,99\nEt0/2       10,20,30,40,50,60,99\nPo1         10,20,30,40,50,60,99\n\nPort        Vlans allowed and active in management domain\nEt0/1       10,20,30,40,50,60,99\nEt0/2       10,20,30,40,50,60,99\nPo1         10,20,30,40,50,60,99\n\nPort        Vlans in spanning tree forwarding state and not pruned\nEt0/1       10,20,30,40,50,60,99\nEt0/2       10,20,30,40,50,60,99\nPo1         10,20,30,40,50,60,99\nCORE2#\nCORE2#",
+      "show startup-config | include ^ip route|^track 90|standby.*track|^interface Vlan90": "track 90 interface Ethernet1/0 line-protocol\n standby 10 track 90 decrement 20\n standby 20 track 90 decrement 20\n standby 30 track 90 decrement 20\n standby 40 track 90 decrement 20\n standby 50 track 90 decrement 20\n standby 60 track 90 decrement 20\ninterface Vlan90\nip route 0.0.0.0 0.0.0.0 10.255.0.1\nCORE2#\nCORE2#"
+    },
+    "EDGE1": {
+      "show startup-config | include ^ip route 10.10.": "show startup-config | include ^ip route 10.10.\nip route 10.10.10.0 255.255.255.0 10.255.0.9\nip route 10.10.20.0 255.255.255.0 10.255.0.9\nip route 10.10.30.0 255.255.255.0 10.255.0.9\nip route 10.10.40.0 255.255.255.0 10.255.0.9\nip route 10.10.50.0 255.255.255.0 10.255.0.9\nip route 10.10.60.0 255.255.255.0 10.255.0.9\nip route 10.10.100.0 255.255.255.0 10.255.0.9\nEDGE1#\nEDGE1#"
+    },
+    "EDGE2": {
+      "show startup-config | include ^ip route 10.10.": "show startup-config | include ^ip route 10.10.\nip route 10.10.10.0 255.255.255.0 10.255.0.9\nip route 10.10.20.0 255.255.255.0 10.255.0.9\nip route 10.10.30.0 255.255.255.0 10.255.0.9\nip route 10.10.40.0 255.255.255.0 10.255.0.9\nip route 10.10.50.0 255.255.255.0 10.255.0.9\nip route 10.10.60.0 255.255.255.0 10.255.0.9\nip route 10.10.100.0 255.255.255.0 10.255.0.9\nEDGE2#\nEDGE2#"
+    },
+    "FW1": {
+      "show startup-config | include ^route |^track 1|^sla monitor|^access-group S5-": "access-group S5-INSIDE-IN in interface inside\naccess-group S5-OUTSIDE-IN in interface outside\naccess-group S5-DMZ-IN in interface dmz\nroute outside 0.0.0.0 0.0.0.0 10.255.0.10 1 track 1\nroute outside 0.0.0.0 0.0.0.0 10.255.0.11 10\nroute inside 10.10.10.0 255.255.255.0 10.255.0.6 1\nroute inside 10.10.20.0 255.255.255.0 10.255.0.6 1\nroute inside 10.10.30.0 255.255.255.0 10.255.0.6 1\nroute inside 10.10.40.0 255.255.255.0 10.255.0.6 1\nroute inside 10.10.50.0 255.255.255.0 10.255.0.6 1\nroute inside 10.10.60.0 255.255.255.0 10.255.0.6 1\nsla monitor 1\nsla monitor schedule 1 life forever start-time now\ntrack 1 rtr 1 reachability\nFW1# \nFW1#"
+    }
+  }
+}

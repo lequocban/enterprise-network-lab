@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-11T12:51:25Z",
+  "lab": "/LAB-NETWORK/test_import/Enterprise-Network-Integrated.unl",
+  "console": {
+    "FW1": {
+      "show startup-config | include S5-PAT|dynamic interface|S5-INSIDE-IN": "show startup-config | include S5-PAT|dynamic interface|S5-INSIDE-IN\nobject network S5-PAT-V20\nobject network S5-PAT-V30\nobject network S5-PAT-V40\nobject network S5-PAT-V60\naccess-list S5-INSIDE-IN extended deny ip any 10.20.10.0 255.255.254.0 \naccess-list S5-INSIDE-IN extended deny ip any 10.30.10.0 255.255.254.0 \naccess-list S5-INSIDE-IN extended permit icmp 10.10.20.0 255.255.255.0 host 192.0.2.10 echo \naccess-list S5-INSIDE-IN extended permit icmp 10.10.30.0 255.255.255.0 host 192.0.2.10 echo \naccess-list S5-INSIDE-IN extended permit icmp 10.10.40.0 255.255.255.0 host 192.0.2.10 echo \naccess-list S5-INSIDE-IN extended permit icmp 10.10.60.0 255.255.255.0 host 192.0.2.10 echo \naccess-list S5-INSIDE-IN extended deny ip any any \nobject network S5-PAT-V20\n nat (inside,outside) dynamic interface\nobject network S5-PAT-V30\n nat (inside,outside) dynamic interface\nobject network S5-PAT-V40\n nat (inside,outside) dynamic interface\nobject network S5-PAT-V60\n nat (inside,outside) dynamic interface\naccess-group S5-INSIDE-IN in interface inside\nFW1# \nFW1#",
+      "show startup-config | include global_policy|inspection_default|inspect icmp": "show startup-config | include global_policy|inspection_default|inspect icmp\nclass-map inspection_default\npolicy-map global_policy\n class inspection_default\n  inspect icmp \nservice-policy global_policy global\nFW1# \nFW1#",
+      "show capture": "show capture\nFW1# \nFW1#"
+    }
+  }
+}

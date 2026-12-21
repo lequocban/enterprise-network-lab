@@ -1,5 +1,7 @@
 # Danh mục tài liệu
 
+- Sprint 5/INT-05 chốt ngày 21/12/2026 với kết quả theo tám buổi, bài học vận hành và các điểm cần theo dõi khi sang Sprint 6. [Báo cáo chốt Sprint 5](sprint-reports/sprint-05-report.md) · [Policy và endpoint đã triển khai](security/security-policy.md) · [Kiểm restore và cold reboot](test-results/sprint-05-cp7-validation.md) · [Export](../eve-exports/README.md#sprint-05--checkpoint-và-restore-cô-lập-21122026).
+
 - [Kiểm bản gốc sau restore](test-results/sprint-04-source-startup-check-2026-11-07.md): năm router có đủ BGP trong startup, khớp running và hai Lo100 ping10/10; không tái hiện lỗi thiếu startup BGP trên bản gốc.
 
 - [Báo cáo chốt Sprint 04](sprint-reports/sprint-04-report.md): NET-401–404/INT-04 đạt kỹ thuật ngày 07/11/2026; hồ sơ bàn giao trên `master`, follow-up ghi riêng.
@@ -24,7 +26,7 @@
 - [ZIP cuối Sprint 04, 07/11](test-results/sprint-04-final-export-inspection-2026-11-07.md): CRC/XML, 17 node/21 network/17 payload và mapping baseline PASS; restore trên bản sao đã đạt theo runbook.
 - [Sprint 04, buổi 5: Branch underlay](test-results/sprint-04-branch-underlay-2026-10-26.md): PASS kết nối/lưu; PC–gateway và Branch WAN↔Edge WAN 10/10, EDGE2→BR2 trực tiếp ISP2, hai Lo100→INET vẫn 10/10; ZIP sau đổi policy đã kiểm ở checkpoint underlay phía trên.
 
-- [Mốc tích hợp topology Enterprise](enterprise-integration-milestones.md): điều kiện bắt buộc INT-03/04/05/06/09/11; INT-03 thiết kế đã chốt, INT-04 đạt kỹ thuật ngày 07/11; FW/VPN và các mốc sau chưa nghiệm thu.
+- INT-03 đã chốt thiết kế. INT-04 và INT-05 đã chốt kỹ thuật có follow-ups. INT-06 là mốc kiểm kết nối HQ ↔ hai Branch qua VPN. [Mốc tích hợp topology Enterprise](enterprise-integration-milestones.md).
 
 **Bàn giao Sprint2 cập nhật18/10/2026:** đủ bốn final running và export8 node/11 link đã kiểm tra. Có các kết quả HA chức năng, lỗi chuyển member Po1 vẫn mở; chưa nghiệm thu toàn bộ DoD hoặc restore cuối.
 

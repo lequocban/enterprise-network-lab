@@ -1,0 +1,35 @@
+# Báo cáo chốt Sprint 5 — Firewall, phân đoạn HQ và DMZ
+
+**21/12/2026 · CLOSED WITH FOLLOW-UPS.** Người thực hành xác nhận chốt NET-501–504 và INT-05 trong phạm vi kiểm thử chức năng. HQ đi qua FW1 và Edge tới Internet mô phỏng, policy Campus/DMZ được kiểm bằng lưu lượng thật, các bài gây lỗi có kết quả trước/trong/sau và bản restore riêng đã qua cold reboot. VPN liên site là mốc INT-06 của Sprint 6. [Tiêu chí tích hợp](../enterprise-integration-milestones.md) · [Biên bản restore](../test-results/sprint-05-cp7-validation.md).
+
+## Tám buổi thực hành
+
+| Buổi | Việc đã làm và kết quả |
+|---|---|
+| 1 · CP0 | Đối chiếu cổng trống, Po1/Po11, HSRP, ping IT ↔ Accounting và BGP/đường về T02 của nền Sprint 4. Khôi phục truy cập repository Alpine qua Cloud0, cài `busybox-extras` và tự kiểm HTTP loopback với `SPRINT05-HTTP-OK`. [Baseline và Gate C](../test-results/sprint-05-baseline-2026-11-08.md) |
+| 2 · CP1 | Cấu hình ba vùng trên FW1. Hai Core gửi default tới FW1 `.1`, FW1 trả về sáu VLAN HQ qua HSRP `.6`. ASA ưu tiên EDGE1 `.10` có SLA/track, dự phòng EDGE2 `.11`. Hai Edge có route HQ/DMZ qua FW1 `.9`. Xác nhận ARP, route, HSRP và ping. [TC01–TC02](../test-results/sprint-05-cp1-validation.md) |
+| 3 · CP2 | Cấu hình dynamic PAT cho VLAN20/30/40/60 và `inspect icmp`. Mỗi client ping INET-TEST `192.0.2.10` đạt 10/10 ở mẫu chính. Capture cho thấy nguồn riêng ở inside và nguồn chung `10.255.0.9` ở outside, gồm các lượt IT và HR chồng thời gian. Kiểm deny hai mạng Branch bằng `packet-tracer` và lưu FW1. [TC03–TC04](../test-results/sprint-05-cp2-validation.md) |
+| 4 · CP3 | Dùng PC-APP đổi IP và access VLAN để thử cùng máy chủ `10.10.50.10`. Cấu hình ACL ingress trên SVI của cả hai Core. IT và Accounting có ICMP/HTTP, HR chỉ có HTTP, Guest ping được VIP và INET và bị chặn tới các vùng nội bộ. Khôi phục cấu hình sau sự cố lab dừng rồi kiểm lại và lưu. [TC05–TC08](../test-results/sprint-05-cp3-validation.md) |
+| 5 · CP4 | Dựng DMZ-WEB `10.10.100.10:80` và công bố qua `10.255.0.9:80` bằng static PAT. IT, HR và Accounting tải được trang qua IP thật. INET-TEST dùng nguồn `192.0.2.10` tải đủ marker `SPRINT05-DMZ` qua địa chỉ publish. Xác nhận deny Guest → DMZ, outside → HQ, kết nối mới DMZ → HQ, TCP443 và HQ → Branch. [TC09–TC13](../test-results/sprint-05-cp4-validation.md) |
+| 6 · CP5 | Người thực hành ngắt T03, dừng EDGE1 và ngắt T04, rồi hoàn nguyên từng ca. Agent lặp T04 đủ lâu để thấy chiều về chuyển trong khi link còn down. Đã xác nhận cả chuyển BGP tại Edge và chuyển default route tại FW1. [TC14–TC16](../test-results/sprint-05-cp5-validation.md) |
+| 7 · CP6 | Agent thử mất riêng T01 từng Core và dừng FW1. CORE2 nhận các VIP khi CORE1 mất transit, giữ policy HR/Guest và đường HQ ra INET/DMZ. Khi FW1 dừng, IT ↔ Accounting vẫn 10/10, egress và DMZ gián đoạn rồi phục hồi khi FW1 lên. [TC17–TC18](../test-results/sprint-05-cp6-validation.md) |
+| 8 · CP7 | Agent kiểm hai ZIP, import lab cô lập, lưu startup Cisco, bootstrap ba Alpine và stop/start đủ 22 node. Sau reboot, kiểm lại HSRP/BGP/SLA, Campus, gateway Branch, PAT, các luồng permit/deny và hai HTTP marker. [TC19–TC20](../test-results/sprint-05-cp7-validation.md) |
+
+## Điều cần nhớ khi xử lý sự cố
+
+1. **Vẽ đường đi và đường về trước khi đọc cấu hình.** IT → SRV-INFRA đổi VLAN tại Core nên xem ACL ingress trên SVI nguồn. HQ → DMZ hay INET còn đi qua FW1, nên kiểm thêm ACL, NAT và route tại đó. Khi đổi VLAN để thử, kiểm cổng access, IP nguồn thật và gateway trước khi thử dịch vụ.
+2. **Trả lời riêng ba câu hỏi về mỗi luồng.** Route đưa gói tới đâu? ACL cho phép kết nối nào? NAT đổi địa chỉ/cổng nào? Ở ASA, outside ACL cho web DMZ dùng IP thật `10.10.100.10`, trong khi client gọi `10.255.0.9:80`. Firewall theo dõi phiên đã mở, nên phản hồi HTTP từ DMZ có thể về HQ dù chiều DMZ khởi tạo kết nối mới bị chặn.
+3. **Dùng đúng bằng chứng cho kết luận.** HTTP `200` và đúng marker xác nhận ứng dụng. `408` cho thấy server trả lời qua HTTP nhưng request chưa hoàn chỉnh. Với deny, xác nhận đích sống bằng một nguồn được phép rồi so counter trước/sau hoặc xem capture tại đúng điểm chặn. `packet-tracer` giải thích quyết định của ASA. Probe thật chứng minh đường đang hoạt động.
+4. **Khi thử failover, quan sát ba nơi.** HSRP cho biết Core nào giữ gateway/VIP, SLA/track của ASA cho biết ASA còn tới được Edge kế cận, BGP cho biết Edge và INET chọn đường nào. Duy trì ping hoặc mở một phiên HTTP mới trong khi lỗi còn tồn tại. Chụp route chiều về, thời điểm mất/phục hồi và kiểm lại sau hoàn nguyên.
+5. **Tách chạy được, lưu được và khôi phục được.** Sau `write memory`, đọc lại startup. Sau import, kiểm interface, startup và dịch vụ Alpine. Sau cold reboot, dùng client thật kiểm lại cả luồng được phép và luồng bị chặn.
+
+## Kết quả cần giữ khi bàn giao
+
+- **T03 và EDGE1 là hai ca khác nhau.** Khi T03 down, ASA giữ default `.10` vì EDGE1 còn trả lời, còn EDGE1 chuyển qua EDGE2/ISP2. Mẫu có 120/120 phản hồi duy nhất và hai phản hồi trùng. Khi dừng EDGE1, ASA chuyển default sang `.11`, mất 14/183 probe và vẫn tải được web DMZ trong lúc EDGE1 dừng. Snapshot route EDGE2 trong ca dừng còn thiếu. [CP5](../test-results/sprint-05-cp5-validation.md).
+- **T04 có gián đoạn chiều về.** Trong lượt lặp, FW1 giữ `.10`. ISP2 phát hiện peer EDGE2 mất khi BGP hold timer hết hạn, rồi INET-TEST đổi chiều về mạng PAT sang ISP1. Có 157 probe mất liên tiếp, khoảng 158 giây giữa hai phản hồi. Đây là số đo của lượt thử với hold time đàm phán 180 giây. [CP5](../test-results/sprint-05-cp5-validation.md).
+- **FW1 là điểm lỗi đơn của egress và DMZ.** Gói trùng tới VIP VLAN60 khi CORE2 Active, tiến trình Access/VPCS trên lab nguồn và lỗi Po1 kế thừa vẫn là các điểm theo dõi. PC-GUEST chạy trên bản restore. [CP6](../test-results/sprint-05-cp6-validation.md) · [CP7](../test-results/sprint-05-cp7-validation.md) · [Lỗi Po1](../test-results/sprint-02-po1-member-check-2026-10-18.md).
+- **Baseline có thể lặp lại đã bàn giao.** Hai ZIP có 22 node, 25 bridge, 53 đầu nối và 19 payload Cisco/VPCS. Quy trình restore gồm kiểm cổng WAN, lưu Cisco sau import và bootstrap Alpine riêng. Lab nguồn còn DMZ-WEB chạy bằng cấu hình runtime và PC-GUEST đang dừng tại mốc ghi nhận. Bản đã thử cold reboot được lưu tại workspace. ZIP chia sẻ trên GitHub lược bỏ dòng xác thực FW1 và đã được đối chiếu cấu trúc cùng toàn bộ cấu hình còn lại. [Gói checkpoint và restore](../../eve-exports/README.md#sprint-05--checkpoint-và-restore-cô-lập-21122026) · [Bootstrap Alpine](../../configs/servers/sprint-05/README.md).
+
+## Tiếp nhận Sprint 6
+
+Giữ policy Sprint 5 làm mốc hồi quy. Trước khi mở các luồng IT ↔ Branch đã định, xác nhận WAN underlay tới các đầu router, chiều đi/về qua VPN và thứ tự identity NAT trên FW1. Kiểm từ client LAN thật hai đầu, đối chiếu route và bộ đếm lưu lượng VPN. Khi tunnel rút, kiểm traffic nội bộ bị giữ đúng policy, đồng thời PAT ra INET, HTTP DMZ và Guest isolation vẫn đạt. [Traffic matrix](../security/security-policy.md) · [Thiết kế tích hợp](../routing/enterprise-integration-design.md) · [Tiêu chí INT-06](../enterprise-integration-milestones.md#5-int-06--hq-và-cả-hai-branch-liên-thông-qua-vpn-cuối-sprint-6).

@@ -1,0 +1,36 @@
+{
+  "utc": "2026-11-11T12:16:26Z",
+  "lab": "/LAB-NETWORK/test_import/Enterprise-Network-Integrated.unl",
+  "console": {
+    "FW1": {
+      "show track": "show track\nTrack 1\n  Response Time Reporter 1 reachability\n  Reachability is Up\n  2 changes, last change 00:00:38\n  Latest operation return code: OK\n  Latest RTT (millisecs) 1\n  Tracked by:\n    STATIC-IP-ROUTING 0\nFW1# \nFW1#",
+      "show route": "show route\n\nCodes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP\n       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area \n       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2\n       E1 - OSPF external type 1, E2 - OSPF external type 2, V - VPN\n       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2\n       ia - IS-IS inter area, * - candidate default, U - per-user static route\n       o - ODR, P - periodic downloaded static route, + - replicated route\nGateway of last resort is 10.255.0.10 to network 0.0.0.0\n\nS*       0.0.0.0 0.0.0.0 [1/0] via 10.255.0.10, outside\nS        10.10.10.0 255.255.255.0 [1/0] via 10.255.0.6, inside\nS        10.10.20.0 255.255.255.0 [1/0] via 10.255.0.6, inside\nS        10.10.30.0 255.255.255.0 [1/0] via 10.255.0.6, inside\nS        10.10.40.0 255.255.255.0 [1/0] via 10.255.0.6, inside\nS        10.10.50.0 255.255.255.0 [1/0] via 10.255.0.6, inside\nS        10.10.60.0 255.255.255.0 [1/0] via 10.255.0.6, inside\nC        10.10.100.0 255.255.255.0 is directly connected, dmz\nL        10.10.100.1 255.255.255.255 is directly connected, dmz\nC        10.255.0.0 255.255.255.248 is directly connected, inside\nL        10.255.0.1 255.255.255.255 is directly connected, inside\nC        10.255.0.8 255.255.255.248 is directly connected, outside\nL        10.255.0.9 255.255.255.255 is directly connected, outside\n\nFW1# \nFW1#",
+      "ping outside 192.0.2.10": "ping outside 192.0.2.10\nType escape sequence to abort.\nSending 5, 100-byte ICMP Echos to 192.0.2.10, timeout is 2 seconds:\n?????\nSuccess rate is 0 percent (0/5)\nFW1#"
+    },
+    "CORE1": {
+      "show standby brief": "show standby brief\n                     P indicates configured to preempt.\n                     |\nInterface   Grp  Pri P State   Active          Standby         Virtual IP\nVl10        10   110 P Active  local           10.10.10.3      10.10.10.1\nVl20        20   110 P Active  local           10.10.20.3      10.10.20.1\nVl30        30   110 P Active  local           10.10.30.3      10.10.30.1\nVl40        40   110 P Active  local           10.10.40.3      10.10.40.1\nVl50        50   110 P Active  local           10.10.50.3      10.10.50.1\nVl60        60   110 P Active  local           10.10.60.3      10.10.60.1\nVl90        90   110 P Active  local           10.255.0.3      10.255.0.6\nCORE1#\nCORE1#",
+      "show ip route 0.0.0.0": "show ip route 0.0.0.0\nRouting entry for 0.0.0.0/0, supernet\n  Known via \"static\", distance 1, metric 0, candidate default path\n  Routing Descriptor Blocks:\n  * 10.255.0.1\n      Route metric is 0, traffic share count is 1\nCORE1#\nCORE1#"
+    },
+    "CORE2": {
+      "show standby brief": "show standby brief\n                     P indicates configured to preempt.\n                     |\nInterface   Grp  Pri P State   Active          Standby         Virtual IP\nVl10        10   100 P Standby 10.10.10.2      local           10.10.10.1\nVl20        20   100 P Standby 10.10.20.2      local           10.10.20.1\nVl30        30   100 P Standby 10.10.30.2      local           10.10.30.1\nVl40        40   100 P Standby 10.10.40.2      local           10.10.40.1\nVl50        50   100 P Standby 10.10.50.2      local           10.10.50.1\nVl60        60   100 P Standby 10.10.60.2      local           10.10.60.1\nVl90        90   100 P Standby 10.255.0.2      local           10.255.0.6\nCORE2#\nCORE2#",
+      "show ip route 0.0.0.0": "show ip route 0.0.0.0\nRouting entry for 0.0.0.0/0, supernet\n  Known via \"static\", distance 1, metric 0, candidate default path\n  Routing Descriptor Blocks:\n  * 10.255.0.1\n      Route metric is 0, traffic share count is 1\nCORE2#\nCORE2#"
+    },
+    "EDGE1": {
+      "show ip bgp summary": "show ip bgp summary\nBGP router identifier 10.255.255.11, local AS number 65010\nBGP table version is 1, main routing table version 1\n2 network entries using 288 bytes of memory\n2 path entries using 160 bytes of memory\n1/0 BGP path/bestpath attribute entries using 152 bytes of memory\n0 BGP route-map cache entries using 0 bytes of memory\n0 BGP filter-list cache entries using 0 bytes of memory\nBGP using 600 total bytes of memory\nBGP activity 2/0 prefixes, 2/0 paths, scan interval 60 secs\n\nNeighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd\n10.255.0.11     4        65010       2       2        1    0    0 00:00:45        0\n10.255.0.18     4        65101       2       2        1    0    0 00:00:37        0\nEDGE1#\nEDGE1#",
+      "show ip route 192.0.2.10": "show ip route 192.0.2.10\n% Network not in table\nEDGE1#\nEDGE1#"
+    },
+    "EDGE2": {
+      "show ip bgp summary": "show ip bgp summary\nBGP router identifier 10.255.255.12, local AS number 65010\nBGP table version is 1, main routing table version 1\n2 network entries using 288 bytes of memory\n2 path entries using 160 bytes of memory\n1/0 BGP path/bestpath attribute entries using 152 bytes of memory\n0 BGP route-map cache entries using 0 bytes of memory\n0 BGP filter-list cache entries using 0 bytes of memory\nBGP using 600 total bytes of memory\nBGP activity 2/0 prefixes, 2/0 paths, scan interval 60 secs\n\nNeighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd\n10.255.0.10     4        65010       2       2        1    0    0 00:00:49        0\n10.255.0.22     4        65102       2       2        1    0    0 00:00:42        0\nEDGE2#\nEDGE2#",
+      "show ip route 192.0.2.10": "show ip route 192.0.2.10\n% Network not in table\nEDGE2#\nEDGE2#"
+    },
+    "ISP1": {
+      "show ip route 10.255.0.9": "show ip route 10.255.0.9\n% Subnet not in table\nISP1#\nISP1#"
+    },
+    "ISP2": {
+      "show ip route 10.255.0.9": "show ip route 10.255.0.9\n% Subnet not in table\nISP2#\nISP2#"
+    },
+    "INET-TEST": {
+      "show ip route 10.255.0.9": "show ip route 10.255.0.9\n% Network not in table\nINET-TEST#\nINET-TEST#"
+    }
+  }
+}

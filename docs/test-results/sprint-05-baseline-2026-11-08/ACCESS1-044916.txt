@@ -1,0 +1,34 @@
+UTC 2026-11-08T04:49:15Z
+LAB /LAB-NETWORK/test_import/Enterprise-Network-Integrated.unl
+]0;ACCESS1
+ACCESS1#
+ACCESS1#terminal length 0
+ACCESS1#
+ACCESS1#
+COMMAND show etherchannel summary
+show etherchannel summary
+Flags:  D - down        P - bundled in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      N - not in use, no aggregation
+        f - failed to allocate aggregator
+
+        M - not in use, minimum links not met
+        m - not in use, port not aggregated due to minimum links not met
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+        A - formed by Auto LAG
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+11     Po11(SU)        LACP      Et0/0(P)    Et1/0(P)    
+
+ACCESS1#
+ACCESS1#

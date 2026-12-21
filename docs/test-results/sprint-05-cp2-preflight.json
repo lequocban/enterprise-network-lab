@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-11T12:15:36Z",
+  "lab": "/LAB-NETWORK/test_import/Enterprise-Network-Integrated.unl",
+  "console": {
+    "FW1": {
+      "show interface ip brief": "show interface ip brief\nInterface                  IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0         10.255.0.1      YES CONFIG up                    up  \nGigabitEthernet0/1         10.255.0.9      YES CONFIG up                    up  \nGigabitEthernet0/2         10.10.100.1     YES CONFIG up                    up  \nGigabitEthernet0/3         unassigned      YES unset  administratively down up  \nGigabitEthernet0/4         unassigned      YES unset  administratively down up  \nGigabitEthernet0/5         unassigned      YES unset  administratively down up  \nGigabitEthernet0/6         unassigned      YES unset  administratively down up  \nManagement0/0              unassigned      YES unset  administratively down up  \nFW1# \nFW1#",
+      "show route": "show route\n\nCodes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP\n       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area \n       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2\n       E1 - OSPF external type 1, E2 - OSPF external type 2, V - VPN\n       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2\n       ia - IS-IS inter area, * - candidate default, U - per-user static route\n       o - ODR, P - periodic downloaded static route, + - replicated route\nGateway of last resort is 10.255.0.11 to network 0.0.0.0\n\nS*       0.0.0.0 0.0.0.0 [10/0] via 10.255.0.11, outside\nS        10.10.10.0 255.255.255.0 [1/0] via 10.255.0.6, inside\nS        10.10.20.0 255.255.255.0 [1/0] via 10.255.0.6, inside\nS        10.10.30.0 255.255.255.0 [1/0] via 10.255.0.6, inside\nS        10.10.40.0 255.255.255.0 [1/0] via 10.255.0.6, inside\nS        10.10.50.0 255.255.255.0 [1/0] via 10.255.0.6, inside\nS        10.10.60.0 255.255.255.0 [1/0] via 10.255.0.6, inside\nC        10.10.100.0 255.255.255.0 is directly connected, dmz\nL        10.10.100.1 255.255.255.255 is directly connected, dmz\nC        10.255.0.0 255.255.255.248 is directly connected, inside\nL        10.255.0.1 255.255.255.255 is directly connected, inside\nC        10.255.0.8 255.255.255.248 is directly connected, outside\nL        10.255.0.9 255.255.255.255 is directly connected, outside\n\nFW1# \nFW1#",
+      "show track": "show track\nTrack 1\n  Response Time Reporter 1 reachability\n  Reachability is Down\n  1 change, last change 00:00:08\n  Latest operation return code: Timeout\n  Tracked by:\n    STATIC-IP-ROUTING 0\nFW1# \nFW1#",
+      "show running-config access-group": "show running-config access-group\naccess-group S5-INSIDE-IN in interface inside\naccess-group S5-OUTSIDE-IN in interface outside\naccess-group S5-DMZ-IN in interface dmz\nFW1# \nFW1#",
+      "show access-list S5-INSIDE-IN": "show access-list S5-INSIDE-IN\naccess-list S5-INSIDE-IN; 1 elements; name hash: 0xa4b0fa34\naccess-list S5-INSIDE-IN line 1 extended deny ip any any (hitcnt=0) 0x6c538090 \nFW1# \nFW1#",
+      "show running-config class-map": "show running-config class-map\n!\nclass-map inspection_default\n match default-inspection-traffic\n!\nFW1# \nFW1#",
+      "show running-config policy-map": "show running-config policy-map\n!\npolicy-map type inspect dns migrated_dns_map_1\n parameters\n  message-length maximum client auto\n  message-length maximum 512\n  no tcp-inspection\npolicy-map global_policy\n class inspection_default\n  inspect dns migrated_dns_map_1 \n  inspect ftp \n  inspect h323 h225 \n  inspect h323 ras \n  inspect ip-options \n  inspect netbios \n  inspect rsh \n  inspect rtsp \n  inspect skinny  \n  inspect esmtp \n  inspect sqlnet \n  inspect sunrpc \n  inspect tftp \n  inspect sip  \n  inspect xdmcp \npolicy-map type inspect dns migrated_dns_map_2\n parameters\n  message-length maximum client auto\n  message-length maximum 512\n  no tcp-inspection\n!\nFW1# \nFW1#",
+      "show running-config service-policy": "show running-config service-policy\nservice-policy global_policy global\nFW1# \nFW1#",
+      "show nat detail": "show nat detail\nFW1# \nFW1#",
+      "show running-config nat": "show running-config nat\nFW1# \nFW1#"
+    },
+    "INET-TEST": {
+      "show ip route 10.255.0.9": "show ip route 10.255.0.9\n% Network not in table\nINET-TEST#\nINET-TEST#"
+    },
+    "ISP1": {
+      "show ip route 10.255.0.9": "show ip route 10.255.0.9\n% Subnet not in table\nISP1#\nISP1#"
+    },
+    "ISP2": {
+      "show ip route 10.255.0.9": "show ip route 10.255.0.9\n% Subnet not in table\nISP2#\nISP2#"
+    },
+    "PC-IT": {
+      "show ip": "show ip\n\nNAME        : PC-IT-01[1]\nIP/MASK     : 10.10.20.20/24\nGATEWAY     : 10.10.20.1\nDNS         : \nMAC         : 00:50:79:66:68:05\nLPORT       : 20000\nRHOST:PORT  : 127.0.0.1:30000\nMTU         : 1500\n\nPC-IT-01>"
+    },
+    "PC-HR": {
+      "show ip": "show ip\n\nNAME        : PC-HR-01[1]\nIP/MASK     : 10.10.30.20/24\nGATEWAY     : 10.10.30.1\nDNS         : \nMAC         : 00:50:79:66:68:06\nLPORT       : 20000\nRHOST:PORT  : 127.0.0.1:30000\nMTU         : 1500\n\nPC-HR-01>"
+    },
+    "PC-ACC": {
+      "show ip": "show ip\n\nNAME        : PC-ACC-01[1]\nIP/MASK     : 10.10.40.20/24\nGATEWAY     : 10.10.40.1\nDNS         : \nMAC         : 00:50:79:66:68:07\nLPORT       : 20000\nRHOST:PORT  : 127.0.0.1:30000\nMTU         : 1500\n\nPC-ACC-01>"
+    },
+    "PC-GUEST": {
+      "show ip": "show ip\n\nNAME        : PC-GUEST-01[1]\nIP/MASK     : 10.10.60.20/24\nGATEWAY     : 10.10.60.1\nDNS         : \nMAC         : 00:50:79:66:68:09\nLPORT       : 20000\nRHOST:PORT  : 127.0.0.1:30000\nMTU         : 1500\n\nPC-GUEST-01>"
+    }
+  }
+}

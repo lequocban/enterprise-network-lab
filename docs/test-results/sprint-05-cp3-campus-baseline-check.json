@@ -1,0 +1,620 @@
+{
+  "utc": "2026-11-11T13:54:08Z",
+  "lab": "/LAB-NETWORK/test_import/Enterprise-Network-Integrated.unl",
+  "console": {
+    "CORE1": {
+      "show spanning-tree vlan 20": "show spanning-tree vlan 20\n\nVLAN0020\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    24596\n             Address     aabb.cc00.1000\n             This bridge is the root\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n\n  Bridge ID  Priority    24596  (priority 24576 sys-id-ext 20)\n             Address     aabb.cc00.1000\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n             Aging Time  300 sec\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nEt0/2               Desg FWD 100       128.3    Shr \nPo1                 Desg FWD 56        128.65   Shr \nPo11                Desg FWD 56        128.66   Shr \n\n\nCORE1#\nCORE1#",
+      "show spanning-tree vlan 50": "show spanning-tree vlan 50\n\nVLAN0050\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    24626\n             Address     aabb.cc00.1000\n             This bridge is the root\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n\n  Bridge ID  Priority    24626  (priority 24576 sys-id-ext 50)\n             Address     aabb.cc00.1000\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n             Aging Time  300 sec\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nEt0/2               Desg FWD 100       128.3    Shr \nPo1                 Desg FWD 56        128.65   Shr \nPo11                Desg FWD 56        128.66   Shr \n\n\nCORE1#\nCORE1#",
+      "show etherchannel summary": "show etherchannel summary\nFlags:  D - down        P - bundled in port-channel\n        I - stand-alone s - suspended\n        H - Hot-standby (LACP only)\n        R - Layer3      S - Layer2\n        U - in use      N - not in use, no aggregation\n        f - failed to allocate aggregator\n\n        M - not in use, minimum links not met\n        m - not in use, port not aggregated due to minimum links not met\n        u - unsuitable for bundling\n        w - waiting to be aggregated\n        d - default port\n\n        A - formed by Auto LAG\n\n\nNumber of channel-groups in use: 2\nNumber of aggregators:           2\n\nGroup  Port-channel  Protocol    Ports\n------+-------------+-----------+-----------------------------------------------\n1      Po1(SU)         LACP      Et0/0(P)    Et0/3(P)    \n11     Po11(SU)        LACP      Et0/1(P)    Et1/1(P)    \n\nCORE1#\nCORE1#",
+      "show mac address-table dynamic vlan 20": "show mac address-table dynamic vlan 20\n          Mac Address Table\n-------------------------------------------\n\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n  20    0050.0000.1500    DYNAMIC     Po11\n  20    aabb.cc00.4011    DYNAMIC     Po11\n  20    aabb.cc80.2000    DYNAMIC     Po1\nTotal Mac Addresses for this criterion: 3\nCORE1#\nCORE1#",
+      "show mac address-table dynamic vlan 50": "show mac address-table dynamic vlan 50\n          Mac Address Table\n-------------------------------------------\n\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n  50    0050.0000.1400    DYNAMIC     Et0/2\n  50    aabb.cc80.2000    DYNAMIC     Po1\nTotal Mac Addresses for this criterion: 2\nCORE1#\nCORE1#",
+      "show logging | include MACFLAP|SPANTREE|LOOP": "show logging | include MACFLAP|SPANTREE|LOOP\n*Nov 11 19:14:46.029: %SPANTREE-5-EXTENDED_SYSID: Extended SysId enabled for type vlan\nCORE1#\nCORE1#",
+      "show interfaces | include is up|input rate": "show interfaces | include is up|input rate\nEthernet0/0 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet0/1 is up, line protocol is up (connected) \n  5 minute input rate 913000 bits/sec, 1966 packets/sec\nEthernet0/2 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet0/3 is up, line protocol is up (connected) \n  5 minute input rate 1000 bits/sec, 2 packets/sec\n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet1/1 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet1/2 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet1/3 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet2/0 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet2/1 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet2/2 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet2/3 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nPort-channel1 is up, line protocol is up (connected) \n  5 minute input rate 1000 bits/sec, 2 packets/sec\nPort-channel11 is up, line protocol is up (connected) \n  5 minute input rate 847000 bits/sec, 1966 packets/sec\nVlan10 is up, line protocol is up \n  5 minute input rate 0 bits/sec, 0 packets/sec\nVlan20 is up, line protocol is up \n  5 minute input rate 838000 bits/sec, 1946 packets/sec\nVlan30 is up, line protocol is up \n  5 minute input rate 0 bits/sec, 0 packets/sec\nVlan40 is up, line protocol is up \n  5 minute input rate 0 bits/sec, 0 packets/sec\nVlan50 is up, line protocol is up \n  5 minute input rate 0 bits/sec, 0 packets/sec\nVlan60 is up, line protocol is up \n  5 minute input rate 0 bits/sec, 0 packets/sec\nVlan90 is up, line protocol is up \n  5 minute input rate 0 bits/sec, 0 packets/sec\nCORE1#\nCORE1#"
+    },
+    "CORE2": {
+      "show spanning-tree vlan 20": "show spanning-tree vlan 20\n\nVLAN0020\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    24596\n             Address     aabb.cc00.1000\n             Cost        56\n             Port        65 (Port-channel1)\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n\n  Bridge ID  Priority    28692  (priority 28672 sys-id-ext 20)\n             Address     aabb.cc00.2000\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n             Aging Time  300 sec\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nEt0/1               Desg FWD 100       128.2    Shr \nEt0/2               Desg FWD 100       128.3    Shr \nPo1                 Root FWD 56        128.65   Shr \n\n\nCORE2#\nCORE2#",
+      "show spanning-tree vlan 50": "show spanning-tree vlan 50\n\nVLAN0050\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    24626\n             Address     aabb.cc00.1000\n             Cost        56\n             Port        65 (Port-channel1)\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n\n  Bridge ID  Priority    28722  (priority 28672 sys-id-ext 50)\n             Address     aabb.cc00.2000\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n             Aging Time  300 sec\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nEt0/1               Desg FWD 100       128.2    Shr \nEt0/2               Desg FWD 100       128.3    Shr \nPo1                 Root FWD 56        128.65   Shr \n\n\nCORE2#\nCORE2#",
+      "show etherchannel summary": "show etherchannel summary\nFlags:  D - down        P - bundled in port-channel\n        I - stand-alone s - suspended\n        H - Hot-standby (LACP only)\n        R - Layer3      S - Layer2\n        U - in use      N - not in use, no aggregation\n        f - failed to allocate aggregator\n\n        M - not in use, minimum links not met\n        m - not in use, port not aggregated due to minimum links not met\n        u - unsuitable for bundling\n        w - waiting to be aggregated\n        d - default port\n\n        A - formed by Auto LAG\n\n\nNumber of channel-groups in use: 1\nNumber of aggregators:           1\n\nGroup  Port-channel  Protocol    Ports\n------+-------------+-----------+-----------------------------------------------\n1      Po1(SU)         LACP      Et0/0(P)    Et0/3(P)    \n\nCORE2#\nCORE2#",
+      "show mac address-table dynamic vlan 20": "show mac address-table dynamic vlan 20\n          Mac Address Table\n-------------------------------------------\n\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n  20    0000.0c07.ac14    DYNAMIC     Po1\n  20    0050.0000.1500    DYNAMIC     Po1\n  20    aabb.cc00.4011    DYNAMIC     Po1\n  20    aabb.cc80.1000    DYNAMIC     Po1\nTotal Mac Addresses for this criterion: 4\nCORE2#\nCORE2#",
+      "show mac address-table dynamic vlan 50": "show mac address-table dynamic vlan 50\n          Mac Address Table\n-------------------------------------------\n\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n  50    0000.0c07.ac32    DYNAMIC     Po1\n  50    0050.0000.1400    DYNAMIC     Po1\n  50    aabb.cc80.1000    DYNAMIC     Po1\nTotal Mac Addresses for this criterion: 3\nCORE2#\nCORE2#",
+      "show logging | include MACFLAP|SPANTREE|LOOP": "show logging | include MACFLAP|SPANTREE|LOOP\n*Nov 11 19:14:45.682: %SPANTREE-5-EXTENDED_SYSID: Extended SysId enabled for type vlan\nCORE2#\nCORE2#",
+      "show interfaces | include is up|input rate": "show interfaces | include is up|input rate\nEthernet0/0 is up, line protocol is up (connected) \n  5 minute input rate 2000 bits/sec, 5 packets/sec\nEthernet0/1 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet0/2 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet0/3 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet1/0 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet1/1 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet1/2 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet1/3 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet2/0 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet2/1 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet2/2 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet2/3 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nPort-channel1 is up, line protocol is up (connected) \n  5 minute input rate 2000 bits/sec, 5 packets/sec\nVlan10 is up, line protocol is up \n  5 minute input rate 0 bits/sec, 0 packets/sec\nVlan20 is up, line protocol is up \n  5 minute input rate 0 bits/sec, 0 packets/sec\nVlan30 is up, line protocol is up \n  5 minute input rate 0 bits/sec, 0 packets/sec\nVlan40 is up, line protocol is up \n  5 minute input rate 0 bits/sec, 0 packets/sec\nVlan50 is up, line protocol is up \n  5 minute input rate 0 bits/sec, 0 packets/sec\nVlan60 is up, line protocol is up \n  5 minute input rate 0 bits/sec, 0 packets/sec\nVlan90 is up, line protocol is up \n  5 minute input rate 0 bits/sec, 0 packets/sec\nCORE2#\nCORE2#"
+    },
+    "ACCESS1": {
+      "show spanning-tree vlan 20": "show spanning-tree vlan 20\n\nVLAN0020\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    24596\n             Address     aabb.cc00.1000\n             Cost        56\n             Port        65 (Port-channel11)\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n\n  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)\n             Address     aabb.cc00.3000\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n             Aging Time  300 sec\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nEt0/1               Altn BLK 100       128.2    Shr \nEt0/2               Desg FWD 100       128.3    Shr \nEt1/1               Desg FWD 100       128.6    Shr \nPo11                Root FWD 56        128.65   Shr \n\n\nACCESS1#\nACCESS1#",
+      "show spanning-tree vlan 50": "show spanning-tree vlan 50\n\nVLAN0050\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    24626\n             Address     aabb.cc00.1000\n             Cost        56\n             Port        65 (Port-channel11)\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n\n  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)\n             Address     aabb.cc00.3000\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n             Aging Time  300 sec\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nEt0/1               Altn BLK 100       128.2    Shr \nPo11                Root FWD 56        128.65   Shr \n\n\nACCESS1#\nACCESS1#",
+      "show etherchannel summary": "show etherchannel summary\nFlags:  D - down        P - bundled in port-channel\n        I - stand-alone s - suspended\n        H - Hot-standby (LACP only)\n        R - Layer3      S - Layer2\n        U - in use      N - not in use, no aggregation\n        f - failed to allocate aggregator\n\n        M - not in use, minimum links not met\n        m - not in use, port not aggregated due to minimum links not met\n        u - unsuitable for bundling\n        w - waiting to be aggregated\n        d - default port\n\n        A - formed by Auto LAG\n\n\nNumber of channel-groups in use: 1\nNumber of aggregators:           1\n\nGroup  Port-channel  Protocol    Ports\n------+-------------+-----------+-----------------------------------------------\n11     Po11(SU)        LACP      Et0/0(P)    Et1/0(P)    \n\nACCESS1#\nACCESS1#",
+      "show mac address-table dynamic vlan 20": "show mac address-table dynamic vlan 20\n          Mac Address Table\n-------------------------------------------\n\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n  20    0000.0c07.ac14    DYNAMIC     Et1/1\n  20    0050.0000.1500    DYNAMIC     Et1/1\n  20    aabb.cc00.4011    DYNAMIC     Et1/1\n  20    aabb.cc80.1000    DYNAMIC     Po11\n  20    aabb.cc80.2000    DYNAMIC     Po11\nTotal Mac Addresses for this criterion: 5\nACCESS1#\nACCESS1#",
+      "show mac address-table dynamic vlan 50": "show mac address-table dynamic vlan 50\n          Mac Address Table\n-------------------------------------------\n\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n  50    0000.0c07.ac32    DYNAMIC     Po11\n  50    0050.0000.1400    DYNAMIC     Po11\n  50    aabb.cc80.1000    DYNAMIC     Po11\n  50    aabb.cc80.2000    DYNAMIC     Po11\nTotal Mac Addresses for this criterion: 4\nACCESS1#\nACCESS1#",
+      "show logging | include MACFLAP|SPANTREE|LOOP": "show logging | include MACFLAP|SPANTREE|LOOP\n*Nov 11 20:46:20.415: %SPANTREE-5-EXTENDED_SYSID: Extended SysId enabled for type vlan\nACCESS1#\nACCESS1#",
+      "show interfaces | include is up|input rate": "show interfaces | include is up|input rate\nEthernet0/0 is up, line protocol is up (connected) \n  5 minute input rate 4000 bits/sec, 8 packets/sec\nEthernet0/1 is up, line protocol is up (connected) \n  5 minute input rate 4000 bits/sec, 7 packets/sec\nEthernet0/2 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet0/3 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet1/0 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet1/1 is up, line protocol is up (connected) \n  5 minute input rate 4172000 bits/sec, 8565 packets/sec\nEthernet1/2 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet1/3 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nPort-channel11 is up, line protocol is up (connected) \n  5 minute input rate 4000 bits/sec, 8 packets/sec\nVlan10 is up, line protocol is up \n  5 minute input rate 0 bits/sec, 0 packets/sec\nACCESS1#\nACCESS1#"
+    },
+    "ACCESS2": {
+      "show spanning-tree vlan 20": "show spanning-tree vlan 20\n\nVLAN0020\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    24596\n             Address     aabb.cc00.1000\n             Cost        100\n             Port        1 (Ethernet0/0)\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n\n  Bridge ID  Priority    32788  (priority 32768 sys-id-ext 20)\n             Address     aabb.cc00.4000\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n             Aging Time  300 sec\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nEt0/0               Root FWD 100       128.1    Shr \nEt0/1               Altn BLK 100       128.2    Shr \n\n\nACCESS2#\nACCESS2#",
+      "show spanning-tree vlan 50": "show spanning-tree vlan 50\n\nVLAN0050\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    24626\n             Address     aabb.cc00.1000\n             Cost        100\n             Port        1 (Ethernet0/0)\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n\n  Bridge ID  Priority    32818  (priority 32768 sys-id-ext 50)\n             Address     aabb.cc00.4000\n             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec\n             Aging Time  300 sec\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nEt0/0               Root FWD 100       128.1    Shr \nEt0/1               Altn BLK 100       128.2    Shr \nEt1/0               Desg FWD 100       128.5    Shr \n\n\nACCESS2#\nACCESS2#",
+      "show etherchannel summary": "show etherchannel summary\nFlags:  D - down        P - bundled in port-channel\n        I - stand-alone s - suspended\n        H - Hot-standby (LACP only)\n        R - Layer3      S - Layer2\n        U - in use      N - not in use, no aggregation\n        f - failed to allocate aggregator\n\n        M - not in use, minimum links not met\n        m - not in use, port not aggregated due to minimum links not met\n        u - unsuitable for bundling\n        w - waiting to be aggregated\n        d - default port\n\n        A - formed by Auto LAG\n\n\nNumber of channel-groups in use: 0\nNumber of aggregators:           0\n\nGroup  Port-channel  Protocol    Ports\n------+-------------+-----------+-----------------------------------------------\n\nACCESS2#\nACCESS2#",
+      "show mac address-table dynamic vlan 20": "show mac address-table dynamic vlan 20\n          Mac Address Table\n-------------------------------------------\n\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n  20    0000.0c07.ac14    DYNAMIC     Et0/0\n  20    0050.0000.1500    DYNAMIC     Et0/0\n  20    aabb.cc00.4011    DYNAMIC     Et0/0\n  20    aabb.cc80.1000    DYNAMIC     Et0/0\n  20    aabb.cc80.2000    DYNAMIC     Et0/0\nTotal Mac Addresses for this criterion: 5\nACCESS2#\nACCESS2#",
+      "show mac address-table dynamic vlan 50": "show mac address-table dynamic vlan 50\n          Mac Address Table\n-------------------------------------------\n\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n  50    0000.0c07.ac32    DYNAMIC     Et0/0\n  50    0050.0000.1400    DYNAMIC     Et1/0\n  50    aabb.cc80.1000    DYNAMIC     Et0/0\n  50    aabb.cc80.2000    DYNAMIC     Et0/0\nTotal Mac Addresses for this criterion: 4\nACCESS2#\nACCESS2#",
+      "show logging | include MACFLAP|SPANTREE|LOOP": "show logging | include MACFLAP|SPANTREE|LOOP\nACCESS2#\nACCESS2#",
+      "show interfaces | include is up|input rate": "show interfaces | include is up|input rate\nEthernet0/0 is up, line protocol is up (connected) \n  5 minute input rate 1002000 bits/sec, 1964 packets/sec\nEthernet0/1 is up, line protocol is up (connected) \n  5 minute input rate 4000 bits/sec, 8 packets/sec\nEthernet0/2 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet0/3 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet1/0 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet1/1 is up, line protocol is up (connected) \n  5 minute input rate 3746000 bits/sec, 7579 packets/sec\nEthernet1/2 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nEthernet1/3 is up, line protocol is up (connected) \n  5 minute input rate 0 bits/sec, 0 packets/sec\nVlan10 is up, line protocol is up \n  5 minute input rate 0 bits/sec, 0 packets/sec\nACCESS2#\nACCESS2#"
+    }
+  },
+  "topology_check": {
+    "utc": "2026-11-11T13:55:18Z",
+    "links": [
+      {
+        "type": "ethernet",
+        "source": "node1",
+        "source_type": "node",
+        "source_label": "e1/2",
+        "destination": "network23",
+        "destination_type": "network",
+        "destination_label": ""
+      },
+      {
+        "type": "ethernet",
+        "source": "node2",
+        "source_type": "node",
+        "source_label": "e0/0",
+        "destination": "node1",
+        "destination_type": "node",
+        "destination_label": "e0/0",
+        "network_id": 1
+      },
+      {
+        "type": "ethernet",
+        "source": "node2",
+        "source_type": "node",
+        "source_label": "e0/3",
+        "destination": "node1",
+        "destination_type": "node",
+        "destination_label": "e0/3",
+        "network_id": 10
+      },
+      {
+        "type": "ethernet",
+        "source": "node2",
+        "source_type": "node",
+        "source_label": "e1/0",
+        "destination": "network23",
+        "destination_type": "network",
+        "destination_label": ""
+      },
+      {
+        "type": "ethernet",
+        "source": "node3",
+        "source_type": "node",
+        "source_label": "e0/0",
+        "destination": "node1",
+        "destination_type": "node",
+        "destination_label": "e0/1",
+        "network_id": 2
+      },
+      {
+        "type": "ethernet",
+        "source": "node3",
+        "source_type": "node",
+        "source_label": "e0/1",
+        "destination": "node2",
+        "destination_type": "node",
+        "destination_label": "e0/1",
+        "network_id": 3
+      },
+      {
+        "type": "ethernet",
+        "source": "node3",
+        "source_type": "node",
+        "source_label": "e1/0",
+        "destination": "node1",
+        "destination_type": "node",
+        "destination_label": "e1/1",
+        "network_id": 11
+      },
+      {
+        "type": "ethernet",
+        "source": "node4",
+        "source_type": "node",
+        "source_label": "e0/0",
+        "destination": "node1",
+        "destination_type": "node",
+        "destination_label": "e0/2",
+        "network_id": 4
+      },
+      {
+        "type": "ethernet",
+        "source": "node4",
+        "source_type": "node",
+        "source_label": "e0/1",
+        "destination": "node2",
+        "destination_type": "node",
+        "destination_label": "e0/2",
+        "network_id": 5
+      },
+      {
+        "type": "ethernet",
+        "source": "node5",
+        "source_type": "node",
+        "source_label": "eth0",
+        "destination": "node3",
+        "destination_type": "node",
+        "destination_label": "e0/2",
+        "network_id": 6
+      },
+      {
+        "type": "ethernet",
+        "source": "node6",
+        "source_type": "node",
+        "source_label": "eth0",
+        "destination": "node3",
+        "destination_type": "node",
+        "destination_label": "e0/3",
+        "network_id": 7
+      },
+      {
+        "type": "ethernet",
+        "source": "node7",
+        "source_type": "node",
+        "source_label": "eth0",
+        "destination": "node4",
+        "destination_type": "node",
+        "destination_label": "e0/2",
+        "network_id": 8
+      },
+      {
+        "type": "ethernet",
+        "source": "node9",
+        "source_type": "node",
+        "source_label": "eth0",
+        "destination": "node4",
+        "destination_type": "node",
+        "destination_label": "e0/3",
+        "network_id": 9
+      },
+      {
+        "type": "ethernet",
+        "source": "node8",
+        "source_type": "node",
+        "source_label": "Gi0/0",
+        "destination": "network12",
+        "destination_type": "network",
+        "destination_label": ""
+      },
+      {
+        "type": "ethernet",
+        "source": "node10",
+        "source_type": "node",
+        "source_label": "Gi0/0",
+        "destination": "network12",
+        "destination_type": "network",
+        "destination_label": ""
+      },
+      {
+        "type": "ethernet",
+        "source": "node11",
+        "source_type": "node",
+        "source_label": "Gi0/0",
+        "destination": "node8",
+        "destination_type": "node",
+        "destination_label": "Gi0/1",
+        "network_id": 13
+      },
+      {
+        "type": "ethernet",
+        "source": "node12",
+        "source_type": "node",
+        "source_label": "Gi0/0",
+        "destination": "node10",
+        "destination_type": "node",
+        "destination_label": "Gi0/1",
+        "network_id": 14
+      },
+      {
+        "type": "ethernet",
+        "source": "node12",
+        "source_type": "node",
+        "source_label": "Gi0/2",
+        "destination": "node11",
+        "destination_type": "node",
+        "destination_label": "Gi0/2",
+        "network_id": 15
+      },
+      {
+        "type": "ethernet",
+        "source": "node13",
+        "source_type": "node",
+        "source_label": "Gi0/0",
+        "destination": "node11",
+        "destination_type": "node",
+        "destination_label": "Gi0/3",
+        "network_id": 16
+      },
+      {
+        "type": "ethernet",
+        "source": "node13",
+        "source_type": "node",
+        "source_label": "Gi0/1",
+        "destination": "node12",
+        "destination_type": "node",
+        "destination_label": "Gi0/3",
+        "network_id": 17
+      },
+      {
+        "type": "ethernet",
+        "source": "node14",
+        "source_type": "node",
+        "source_label": "Gi0/0",
+        "destination": "node11",
+        "destination_type": "node",
+        "destination_label": "Gi0/1",
+        "network_id": 18
+      },
+      {
+        "type": "ethernet",
+        "source": "node15",
+        "source_type": "node",
+        "source_label": "Gi0/0",
+        "destination": "node12",
+        "destination_type": "node",
+        "destination_label": "Gi0/1",
+        "network_id": 19
+      },
+      {
+        "type": "ethernet",
+        "source": "node16",
+        "source_type": "node",
+        "source_label": "eth0",
+        "destination": "node14",
+        "destination_type": "node",
+        "destination_label": "Gi0/1",
+        "network_id": 20
+      },
+      {
+        "type": "ethernet",
+        "source": "node17",
+        "source_type": "node",
+        "source_label": "eth0",
+        "destination": "node15",
+        "destination_type": "node",
+        "destination_label": "Gi0/1",
+        "network_id": 21
+      },
+      {
+        "type": "ethernet",
+        "source": "node19",
+        "source_type": "node",
+        "source_label": "Gi0/0",
+        "destination": "network23",
+        "destination_type": "network",
+        "destination_label": ""
+      },
+      {
+        "type": "ethernet",
+        "source": "node19",
+        "source_type": "node",
+        "source_label": "Gi0/1",
+        "destination": "network12",
+        "destination_type": "network",
+        "destination_label": ""
+      },
+      {
+        "type": "ethernet",
+        "source": "node19",
+        "source_type": "node",
+        "source_label": "Gi0/2",
+        "destination": "node18",
+        "destination_type": "node",
+        "destination_label": "e0",
+        "network_id": 22
+      },
+      {
+        "type": "ethernet",
+        "source": "node20",
+        "source_type": "node",
+        "source_label": "e0",
+        "destination": "node4",
+        "destination_type": "node",
+        "destination_label": "e1/0",
+        "network_id": 24
+      },
+      {
+        "type": "ethernet",
+        "source": "node21",
+        "source_type": "node",
+        "source_label": "e0",
+        "destination": "node3",
+        "destination_type": "node",
+        "destination_label": "e1/1",
+        "network_id": 25
+      }
+    ],
+    "networks": {
+      "1": {
+        "id": 1,
+        "count": 2,
+        "left": 275,
+        "name": "Net-CORE1iface_0",
+        "top": 199,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "2": {
+        "id": 2,
+        "count": 2,
+        "left": 276,
+        "name": "Net-CORE1iface_16",
+        "top": 231,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "3": {
+        "id": 3,
+        "count": 2,
+        "left": 264,
+        "name": "Net-CORE2iface_16",
+        "top": 277,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "4": {
+        "id": 4,
+        "count": 2,
+        "left": 417,
+        "name": "Net-CORE1iface_32",
+        "top": 240,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "5": {
+        "id": 5,
+        "count": 2,
+        "left": 346,
+        "name": "Net-CORE2iface_32",
+        "top": 306,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "6": {
+        "id": 6,
+        "count": 2,
+        "left": 675,
+        "name": "Net-ACCESS1iface_32",
+        "top": 241,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "7": {
+        "id": 7,
+        "count": 2,
+        "left": 675,
+        "name": "Net-ACCESS1iface_48",
+        "top": 352,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "8": {
+        "id": 8,
+        "count": 2,
+        "left": 334,
+        "name": "Net-ACCESS2iface_32",
+        "top": 223,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "9": {
+        "id": 9,
+        "count": 2,
+        "left": 314,
+        "name": "Net-ACCESS2iface_48",
+        "top": 258,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "10": {
+        "id": 10,
+        "count": 2,
+        "left": 480,
+        "name": "Net-CORE1iface_48",
+        "top": 235,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "11": {
+        "id": 11,
+        "count": 2,
+        "left": 423,
+        "name": "Net-CORE1iface_17",
+        "top": 244,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "12": {
+        "id": 12,
+        "count": 3,
+        "left": 1095,
+        "name": "T02-VLAN91",
+        "top": 861,
+        "type": "bridge",
+        "visibility": 1,
+        "icon": "01-Cloud-Default.svg"
+      },
+      "13": {
+        "id": 13,
+        "count": 2,
+        "left": 341,
+        "name": "Net-EDGE1iface_1",
+        "top": 409,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "14": {
+        "id": 14,
+        "count": 2,
+        "left": 394,
+        "name": "Net-EDGE2iface_1",
+        "top": 394,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "15": {
+        "id": 15,
+        "count": 2,
+        "left": 303,
+        "name": "Net-ISP1iface_2",
+        "top": 190,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "16": {
+        "id": 16,
+        "count": 2,
+        "left": 332,
+        "name": "Net-ISP1iface_3",
+        "top": 413,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "17": {
+        "id": 17,
+        "count": 2,
+        "left": 332,
+        "name": "Net-ISP12iface_3",
+        "top": 286,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "18": {
+        "id": 18,
+        "count": 2,
+        "left": 480,
+        "name": "Net-BR1-R1iface_0",
+        "top": 294,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "19": {
+        "id": 19,
+        "count": 2,
+        "left": 1065,
+        "name": "Net-BR2-R1iface_0",
+        "top": 344,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "20": {
+        "id": 20,
+        "count": 2,
+        "left": 404,
+        "name": "Net-PC-BR1iface_0",
+        "top": 418,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "21": {
+        "id": 21,
+        "count": 2,
+        "left": 1100,
+        "name": "Net-PC-BR2iface_0",
+        "top": 235,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "23": {
+        "id": 23,
+        "count": 3,
+        "left": 1092,
+        "name": "T01-VLAN90",
+        "top": 1365,
+        "type": "bridge",
+        "visibility": 1,
+        "icon": "01-Cloud-Default.svg"
+      },
+      "22": {
+        "id": 22,
+        "count": 2,
+        "left": 424,
+        "name": "Net-FW1iface_3",
+        "top": 333,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "24": {
+        "id": 24,
+        "count": 2,
+        "left": 295,
+        "name": "Net-SRV-INFRAiface_0",
+        "top": 212,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      },
+      "25": {
+        "id": 25,
+        "count": 2,
+        "left": 261,
+        "name": "Net-PC-APPiface_0",
+        "top": 288,
+        "type": "bridge",
+        "visibility": "0",
+        "icon": "lan.png"
+      }
+    },
+    "node_names": {
+      "1": "CORE1",
+      "2": "CORE2",
+      "3": "ACCESS1",
+      "4": "ACCESS2",
+      "5": "PC-IT",
+      "6": "PC-HR",
+      "7": "PC-ACC",
+      "9": "PC-GUEST",
+      "8": "EDGE1",
+      "10": "EDGE2",
+      "11": "ISP1",
+      "12": "ISP2",
+      "13": "INET-TEST",
+      "14": "BR1-R1",
+      "15": "BR2-R1",
+      "16": "PC-BR1",
+      "17": "PC-BR2",
+      "18": "DMZ-WEB",
+      "19": "FW1",
+      "20": "SRV-INFRA",
+      "21": "PC-APP"
+    },
+    "port_counters": {
+      "ACCESS1": [
+        "  5 minute input rate 3740000 bits/sec, 7698 packets/sec\n     4092136 packets input, 251593308 bytes, 0 no buffer\n     3147432 packets output, 200559344 bytes, 0 underruns\nACCESS1#\nACCESS1#",
+        "  5 minute input rate 3707000 bits/sec, 7631 packets/sec\n     4114868 packets input, 252957246 bytes, 0 no buffer\n     3170169 packets output, 201923572 bytes, 0 underruns\nACCESS1#\nACCESS1#"
+      ],
+      "ACCESS2": [
+        "  5 minute input rate 3398000 bits/sec, 6903 packets/sec\n     3619943 packets input, 226081904 bytes, 0 no buffer\n     3619468 packets output, 226058063 bytes, 0 underruns\nACCESS2#\nACCESS2#",
+        "  5 minute input rate 3346000 bits/sec, 6803 packets/sec\n     3642652 packets input, 227444431 bytes, 0 no buffer\n     3642172 packets output, 227420333 bytes, 0 underruns\nACCESS2#\nACCESS2#"
+      ],
+      "CORE1": [
+        "  5 minute input rate 729000 bits/sec, 1575 packets/sec\n     945853 packets input, 54961230 bytes, 0 no buffer\n     48826 packets output, 3333488 bytes, 0 underruns\nCORE1#\nCORE1#",
+        "  5 minute input rate 716000 bits/sec, 1548 packets/sec\n     945854 packets input, 54961324 bytes, 0 no buffer\n     48874 packets output, 3336696 bytes, 0 underruns\nCORE1#\nCORE1#"
+      ]
+    }
+  }
+}

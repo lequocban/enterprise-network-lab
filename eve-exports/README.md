@@ -1,5 +1,12 @@
 # Export HQ và cấu hình đi kèm
 
+## Sprint 05 — Checkpoint và restore cô lập, 21/12/2026
+
+- [Checkpoint chia sẻ](sprint-05-checkpoint-2026-12-21-public.zip) chứa topology Enterprise và cấu hình Cisco/VPCS. SHA-256 `f0c4d6d6a07b4c80733711a0e64c28f4d2f1b657fc77f5258619fb7997a3f2fe`.
+- [ZIP restore cô lập chia sẻ](sprint-05-restore-isolated-2026-12-21-public.zip) kế thừa định danh, console port và bridge ID của bản restore đã thử. SHA-256 `832d49ac1386122fe450256845e30c5ceb2d710ebedf6a3821678078dbc087cd`.
+
+Cả hai ZIP chia sẻ đạt CRC/XML, có 22 node, 25 bridge, 53 đầu nối và 19 payload Cisco/VPCS. Đã đối chiếu nội dung với bản gốc sau khi lược bỏ dòng `enable password` của FW1. Cold reboot đủ 22 node và kiểm lại lưu lượng được thực hiện trên bản restore gốc. Sau import, đối chiếu cổng WAN, thiết lập xác thực quản trị phù hợp trên FW1 và lưu startup Cisco. Dùng bootstrap trên ba Alpine để phục hồi IP, gateway và HTTP/OpenRC. [Quy trình và kết quả](../docs/test-results/sprint-05-cp7-validation.md) · [Bootstrap Alpine](../configs/servers/sprint-05/README.md) · [Báo cáo chốt](../docs/sprint-reports/sprint-05-report.md).
+
 ## Sprint 04 — ZIP cuối, 07/11/2026
 
 **Restore đã PASS theo runbook** trên `LAB-NETWORK/SPRINT04-RESTORE-2026-11-07`, kèm bước lưu startup sau import và restart kiểm lại. [Biên bản restore](../docs/test-results/sprint-04-final-restore-2026-11-07.md), [báo cáo đóng kỹ thuật](../docs/sprint-reports/sprint-04-report.md). Trạng thái chưa restore trong đoạn kiểm tĩnh dưới đây là checkpoint trước phép thử.

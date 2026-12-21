@@ -1,0 +1,106 @@
+UTC 2026-11-08T04:48:34Z
+LAB /LAB-NETWORK/test_import/Enterprise-Network-Integrated.unl
+]0;ACCESS1NIX ERR:tcgetattr:Inappropriate ioctl for device
+
+              Restricted Rights Legend
+
+Use, duplication, or disclosure by the Government is
+subject to restrictions as set forth in subparagraph
+(c) of the Commercial Computer Software - Restricted
+Rights clause at FAR sec. 52.227-19 and subparagraph
+(c) (1) (ii) of the Rights in Technical Data and Computer
+Software clause at DFARS sec. 252.227-7013.
+
+           cisco Systems, Inc.
+           170 West Tasman Drive
+           San Jose, California 95134-1706
+
+
+
+Cisco IOS Software, Linux Software (I86BI_LINUXL2-ADVENTERPRISEK9-M), Version 15.2(CML_NIGHTLY_20151103)FLO_DSGS7, EARLY DEPLOYMENT DEVELOPMENT BUILD, synced to  FLO_DSGS7_POSTCOLLAPSE_TEAM_TRACK_DSGS_PI5
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2015 by Cisco Systems, Inc.
+Compiled Wed 04-Nov-15 02:31 by mmen
+This product contains cryptographic features and is subject to United
+States and local country laws governing import, export, transfer and
+use. Delivery of Cisco cryptographic products does not imply
+third-party authority to import, export, distribute or use encryption.
+Importers, exporters, distributors and users are responsible for
+compliance with U.S. and local country laws. By using this product you
+agree to comply with applicable laws and regulations. If you are unable
+to comply with U.S. and local laws, return this product immediately.
+
+A summary of U.S. laws governing Cisco cryptographic products may be found at:
+http://www.cisco.com/wwl/export/crypto/tool/stqrg.html
+
+If you require further assistance please contact us by sending email to
+export@cisco.com.
+
+Linux Unix (Intel-x86) processor with 147698K bytes of memory.
+Processor board ID 67108912
+8 Ethernet interfaces
+1024K bytes of NVRAM.
+
+
+
+Press RETURN to get started!
+
+
+*Nov  8 04:48:27.673: %SPANTREE-5-EXTENDED_SYSID: Extended SysId enabled for type vlan
+*Nov  8 04:48:27.873: %SYS-5-CONFIG_I: Configured from memory by console
+*Nov  8 04:48:27.884: %SYS-5-RESTART: System restarted --
+Cisco IOS Software, Linux Software (I86BI_LINUXL2-ADVENTERPRISEK9-M), Version 15.2(CML_NIGHTLY_20151103)FLO_DSGS7, EARLY DEPLOYMENT DEVELOPMENT BUILD, synced to  FLO_DSGS7_POSTCOLLAPSE_TEAM_TRACK_DSGS_PI5
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2015 by Cisco Systems, Inc.
+Compiled Wed 04-Nov-15 02:31 by mmen
+*Nov  8 04:48:29.114: %LINK-3-UPDOWN: Interface Ethernet0/0, changed state to up
+*Nov  8 04:48:29.128: %LINK-3-UPDOWN: Interface Ethernet0/1, changed state to up
+*Nov  8 04:48:29.141: %LINK-3-UPDOWN: Interface Ethernet0/2, changed state to up
+*Nov  8 04:48:29.164: %LINK-3-UPDOWN: Interface Ethernet0/3, changed state to up
+*Nov  8 04:48:29.176: %LINK-3-UPDOWN: Interface Ethernet1/0, changed state to up
+*Nov  8 04:48:29.189: %LINK-3-UPDOWN: Interface Ethernet1/1, changed state to up
+*Nov  8 04:48:29.202: %LINK-3-UPDOWN: Interface Ethernet1/2, changed state to up
+*Nov  8 04:48:29.215: %LINK-3-UPDOWN: Interface Ethernet1/3, changed state to up
+*Nov  8 04:48:30.118: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/0, changed state to down
+*Nov  8 04:48:30.135: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/1, changed state to up
+*Nov  8 04:48:30.149: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/2, changed state to up
+*Nov  8 04:48:30.170: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/3, changed state to up
+*Nov  8 04:48:30.178: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1/0, changed state to down
+*Nov  8 04:48:30.192: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1/1, changed state to up
+*Nov  8 04:48:30.201: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1/2, changed state to up
+*Nov  8 04:48:30.223: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1/3, changed state to up
+*Nov  8 04:48:31.622: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/0, changed state to up
+*Nov  8 04:48:31.623: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1/0, changed state to up
+ACCESS1>
+ACCESS1>enable
+ACCESS1#
+ACCESS1#terminal length 0
+ACCESS1#
+ACCESS1#
+COMMAND show etherchannel summary
+show etherchannel summary
+Flags:  D - down        P - bundled in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      N - not in use, no aggregation
+        f - failed to allocate aggregator
+
+        M - not in use, minimum links not met
+        m - not in use, port not aggregated due to minimum links not met
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+        A - formed by Auto LAG
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+11     Po11(SU)        LACP      Et0/0(P)    Et1/0(w)    
+
+ACCESS1#
+ACCESS1#

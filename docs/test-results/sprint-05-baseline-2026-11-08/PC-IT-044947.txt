@@ -1,0 +1,39 @@
+UTC 2026-11-08T04:49:33Z
+LAB /LAB-NETWORK/test_import/Enterprise-Network-Integrated.unl
+]0;PC-IT
+PC-IT-01> 
+COMMAND show ip
+show ip
+
+NAME        : PC-IT-01[1]
+IP/MASK     : 10.10.20.20/24
+GATEWAY     : 10.10.20.1
+DNS         : 
+MAC         : 00:50:79:66:68:05
+LPORT       : 20000
+RHOST:PORT  : 127.0.0.1:30000
+MTU         : 1500
+
+PC-IT-01> 
+COMMAND ping 10.10.40.20 -c 2
+ping 10.10.40.20 -c 2
+
+10.10.40.20 icmp_seq=1 timeout
+84 bytes from 10.10.40.20 icmp_seq=2 ttl=63 time=1.218 ms
+
+PC-IT-01> 
+COMMAND ping 10.10.40.20 -c 10
+ping 10.10.40.20 -c 10
+
+84 bytes from 10.10.40.20 icmp_seq=1 ttl=63 time=0.952 ms
+84 bytes from 10.10.40.20 icmp_seq=2 ttl=63 time=0.950 ms
+84 bytes from 10.10.40.20 icmp_seq=3 ttl=63 time=1.211 ms
+84 bytes from 10.10.40.20 icmp_seq=4 ttl=63 time=1.276 ms
+84 bytes from 10.10.40.20 icmp_seq=5 ttl=63 time=1.151 ms
+84 bytes from 10.10.40.20 icmp_seq=6 ttl=63 time=1.145 ms
+84 bytes from 10.10.40.20 icmp_seq=7 ttl=63 time=0.922 ms
+84 bytes from 10.10.40.20 icmp_seq=8 ttl=63 time=1.240 ms
+84 bytes from 10.10.40.20 icmp_seq=9 ttl=63 time=1.311 ms
+84 bytes from 10.10.40.20 icmp_seq=10 ttl=63 time=5.090 ms
+
+PC-IT-01> 

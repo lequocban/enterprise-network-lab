@@ -1,0 +1,13 @@
+# Sprint 5, buổi 5 — CP4 DMZ, static PAT và TCP stateful
+
+**CP4 đạt về chức năng.** Kiểm trên lab `/LAB-NETWORK/test_import/Enterprise-Network-Integrated.unl`. Người thực hành cấu hình và thử các luồng chính. Agent đọc bộ đếm và thử lại các luồng đại diện.
+
+- **TC09, HQ → DMZ.** DMZ-WEB `10.10.100.10/24` dùng gateway `10.10.100.1`, chạy HTTP80 và trả `SPRINT05-DMZ`. PC-APP ở VLAN20, VLAN30 và VLAN40 nhận HTTP 200 qua IP thật. Các permit tương ứng trong `S5-INSIDE-IN` có hit. Guest ping VIP60 3/3 và HTTP tới cùng đích thất bại. Một lần thử đại diện làm counter dòng 50 của `S5-V60-IN` trên CORE1 tăng 1 → 2. PC-APP trở về VLAN40.
+- **TC10, Outside → DMZ.** Static PAT `10.255.0.9:80` → `10.10.100.10:80`, ACL outside cho nguồn Loopback100 `192.0.2.10` tới IP thật DMZ. `packet-tracer` cho kết quả UN-NAT đúng đích và `Action: allow` qua dmz. Phiên telnet thử ban đầu nhận HTTP 408 vì server chưa nhận request hoàn chỉnh. HTTP client IOSv dùng Loopback100 tải được file 13 byte, đọc lại bằng `more flash:sprint05-dmz-check.txt` được `SPRINT05-DMZ`. Counter NAT reverse và permit outside cùng đạt 5 ở mốc kiểm.
+- **TC11, Outside → HQ.** PC-OUT `10.255.0.12/29` trên `T02-VLAN91`, gateway `10.255.0.9`. Capture outside thấy ba echo request đi tới PC-IT `10.10.20.20`. Counter deny outside tăng 0 → 3, PC-ACC ping PC-IT 3/3.
+- **TC12, DMZ → HQ và phản hồi TCP.** DMZ-WEB khởi tạo ICMP tới PC-IT và HTTP tới SRV-INFRA đều thất bại, counter `S5-DMZ-IN` tăng 0 → 16 sau các lượt thử. PC-APP tại VLAN40 vẫn khởi tạo HTTP được và nhận HTTP 200 từ DMZ-WEB.
+- **TC13, quyền ngoài phạm vi.** Capture outside thấy bốn SYN từ INET-TEST tới `10.255.0.9:443`, kết nối timeout. `packet-tracer` kết thúc `acl-drop`, egress nội bộ `NP Identity Ifc`. Rule static PAT chỉ khớp TCP80, các counter ACL outside đang gắn không tăng trong lượt TCP443. Ping từ PC-APP tới hai đích Branch nhận 0/2 mỗi đích, hai dòng deny /23 trên inside tăng 126 → 252. Lượt đo riêng sau đó gửi một echo request tới Branch 1, capture inside thấy một gói và deny tăng 252 → 253. Nguyên nhân lần tăng theo cụm chưa xác định. NAT hiện hành gồm static PAT Web và bốn dynamic PAT HQ. Identity NAT cho các luồng VPN thuộc Sprint 6.
+
+Kiểm hồi quy PC-APP ra INET đạt 3/3, có một reply trùng trong mẫu. Kiểm cuối `show capture` rỗng.
+
+**Đã lưu FW1.** Người thực hành chạy `write memory` và nhận `[OK]`. Agent đọc lại `startup-config` và xác nhận object `S5-DMZ-WEB`, dòng `nat (dmz,outside) static interface service tcp www www`, ba permit inside tới HTTP DMZ, permit outside từ `192.0.2.10` và binding ACL outside. IP, gateway và tiến trình HTTP của DMZ-WEB được kiểm ở runtime. Kiểm reboot và export/restore theo kế hoạch ở buổi 8.

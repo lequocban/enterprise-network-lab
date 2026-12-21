@@ -1,5 +1,7 @@
 # NET-003 — IP Addressing Plan (Final v1.0)
 
+**Baseline Sprint 5, 21/12/2026.** SRV-INFRA `10.10.50.10/24` qua gateway `10.10.50.1` trên ACCESS2 e1/0 VLAN50. PC-APP bàn giao với `10.10.40.50/24` qua `10.10.40.1` trên ACCESS1 e1/1 VLAN40. DMZ-WEB `10.10.100.10/24` qua `10.10.100.1`, nối FW Gi0/2. PC-OUT `10.255.0.12/29` trên T02 dùng FW `.9` làm gateway. Phép thử HTTP ngoài dùng INET-TEST Loopback100 `192.0.2.10/32`, nên `203.0.113.8/30` giữ dự trữ. [Policy](security/security-policy.md) · [Báo cáo Sprint 5](sprint-reports/sprint-05-report.md).
+
 **Actual Sprint4, 07/11/2026:** Campus, T02–T07, W08/W09, Lo0/Lo100 và LAN hai Branch đã đối chiếu runtime/ZIP/restore theo [báo cáo Sprint4](sprint-reports/sprint-04-report.md). T01/FW/DMZ/overlay giữ phạm vi thiết kế cho sprint tiếp theo; không gán trạng thái runtime cho toàn IP Plan.
 
 **Ngày chốt:** 09/10/2026  
@@ -131,4 +133,4 @@ Các dải `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24` được [IANA d�
 
 ASN lab: doanh nghiệp `65010` (EDGE1/EDGE2), ISP1 `65101`, ISP2 `65102`, INET-TEST `65200`. T02 `10.255.0.8/29` được hai Edge quảng bá có kiểm soát tới ISP/INET-TEST để có đường trả về địa chỉ PAT FW `.9`; không xuất các LAN HQ/Branch/DMZ ra BGP provider. T01 `.0/29`: FW inside Gi0/0 `.1`, CORE1 SVI90 `.2`, CORE2 SVI90 `.3`, HSRP `.6`. T02 `.8/29`: FW outside Gi0/1 `.9`, EDGE1 `.10`, EDGE2 `.11`. VPCS `PC-OUT` dùng riêng INT-05 có thể nhận `.12/29`, gateway `.9` để thử outside→LAN deny trên chính FW; không tính là node hạ tầng. FW DMZ Gi0/2 `10.10.100.1/24`.
 
-Default của hai Core hướng FW `.1`; FW trả sáu VLAN HQ /24 qua VIP `.6`. FW default ưu tiên EDGE1 `.10` có SLA track, backup EDGE2 `.11`; route tới BR1 ưu tiên `.10`, BR2 ưu tiên `.11` theo thiết kế. Gateway Branch underlay giữ ISP1 `.26` và ISP2 `.30`. Các địa chỉ/route này là **thiết kế**, chưa có cấu hình runtime trên topology Enterprise. Route discard AD250 và NAT exemption/failover được mô tả trong thiết kế tích hợp; không thêm IP gateway mới.
+Đã kiểm default của hai Core qua FW `.1`, sáu route về VLAN HQ /24 qua VIP `.6` và default FW ưu tiên EDGE1 `.10` có SLA track, dự phòng EDGE2 `.11`. Gateway Branch underlay giữ ISP1 `.26` và ISP2 `.30`. Route riêng trên FW tới BR1 qua `.10`, BR2 qua `.11`, route discard AD250 và NAT exemption thuộc thiết kế VPN INT-06. [Kết quả Sprint 5](sprint-reports/sprint-05-report.md).

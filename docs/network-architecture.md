@@ -1,5 +1,7 @@
 # NET-002 — Thiết kế mạng doanh nghiệp
 
+**Actual 21/12/2026.** INT-05 chốt kỹ thuật có follow-ups. Campus, WAN, FW1 và DMZ hoạt động trên topology chung 22 node/25 bridge, gồm kiểm ACL, PAT, HTTP publish, failover và restore. VPN HQ–Branch thuộc INT-06. [Báo cáo Sprint 5](sprint-reports/sprint-05-report.md).
+
 **Actual 07/11/2026:** Sprint4/INT-04 đạt kỹ thuật trên topology Campus/WAN/Branch chung 17 node/21 network, đã restore từ ZIP cuối; [báo cáo](sprint-reports/sprint-04-report.md) phân biệt runtime với FW/DMZ/VPN/services còn planned. Các mốc bên dưới giữ lịch sử thiết kế và triển khai.
 
 **Bản thiết kế:** v1.0 — 09/10/2026  
@@ -36,7 +38,7 @@ Mô hình có một trụ sở chính (HQ), hai chi nhánh (Branch 1/2), hai đ�
           HQ–Branch connectivity via future IPSec VPN
 ```
 
-Hình này mô tả quan hệ logic. ISP và Firewall **chưa được nối vào HQ Campus trong lab hiện tại**. VLAN 90/91 yêu cầu broadcast domain chung theo IP Plan, sẽ được thêm khi dựng Edge.
+Đường đang dùng từ HQ tới INET-TEST đi qua Core, FW1, Edge và ISP. EVE Bridge T01/VLAN90 nối hai Core với FW inside. EVE Bridge T02/VLAN91 nối FW outside với hai Edge. [Cổng và trạng thái triển khai](../diagrams/physical-topology.md).
 
 ## 3. HQ Campus đang có trên EVE-NG
 
@@ -95,10 +97,10 @@ Theo dõi tại [WAN-01](sprint-reports/sprint-00-closeout.md#3-việc-chuyển-
 
 - Một bản phát triển `Enterprise-Network-Integrated` kế thừa [backup HQ có đủ 8 payload](test-results/sprint-02-before-wan-export-2026-10-23.md). Tên là định danh thiết kế; path UNL thật ghi sau khi tạo. HQ gốc chưa có FW.
 - INT-04: hai Edge, hai ISP, hai Branch và INET-TEST ở cùng UNL với Campus; BGP dùng doanh nghiệp AS65010, ISP1 AS65101, ISP2 AS65102 và INET-TEST AS65200. EDGE1/2 cùng EVE Bridge T02/VLAN91 cho iBGP; default nhận từ Internet test qua provider, Local Preference 200/100. Chỉ chuyển sang test client HQ khi FW đã nối ở INT-05.
-- INT-05: FW1 ASAv9.8(1) routed, Gi0/0 inside T01 `.1`, Gi0/1 outside T02 `.9`, Gi0/2 DMZ `10.10.100.1/24`. Hai Core nối EVE Bridge T01 bằng cổng access VLAN90, dùng SVI `.2/.3` và HSRP `.6`; default Core tới FW `.1`, FW return sáu VLAN HQ /24 qua `.6`. FW default `.10` tracked, `.11` backup; ISP failover do Edge/iBGP. FW dùng PAT outside `.9` cho Internet mô phỏng, identity NAT cho HQ–Branch.
+- INT-05 đã triển khai FW1 ASAv 9.8(1) routed, Gi0/0 inside T01 `.1`, Gi0/1 outside T02 `.9`, Gi0/2 DMZ `10.10.100.1/24`. Hai Core nối T01 bằng cổng access VLAN90, dùng SVI `.2/.3` và HSRP `.6`. Default Core tới FW `.1`, FW trả về sáu VLAN HQ /24 qua `.6`. FW default `.10` có track, `.11` dự phòng. Edge/iBGP xử lý chuyển ISP. FW dùng dynamic PAT `.9` cho bốn VLAN user và static PAT `.9:80` cho DMZ-WEB. Identity NAT cho lưu lượng HQ–Branch được tiếp nhận trong INT-06.
 - INT-06: EDGE1↔BR1 VTI Area10, EDGE2↔BR2 VTI Area20; hai Edge cùng Area0 T02. ISP chỉ mang underlay, không tham gia OSPF doanh nghiệp. EDGE1/2 tạo route tĩnh HQ/DMZ qua FW có lọc khi đưa vào OSPF. Edge và Branch có route discard distance250 cho LAN nội bộ nếu OSPF tunnel rút, tránh đi rõ theo default ISP. Một tunnel/site là giới hạn dự phòng VPN trong bài.
 - Guest inter-VLAN được chặn trên SVI60 của cả hai Core vì đường đó không đi qua FW. Một ASAv và mỗi EVE Bridge transit là điểm lỗi đơn. [Thiết kế routing/policy và failure cases](routing/enterprise-integration-design.md#5-phương-án-corefwedge-để-kiểm-chứng--23102026) là nguồn chi tiết. ASAv và Core đã qua kiểm parser, chưa có test failover thực tế.
-- SRV-INFRA dự kiến ở VLAN50; Access/cổng phải xác định trước bài test Server VLAN. DMZ Web là endpoint dự kiến, chưa có bằng chứng node đang chạy.
+- Endpoint Sprint 5 đã kiểm gồm SRV-INFRA trên ACCESS2 e1/0 VLAN50, PC-APP trên ACCESS1 e1/1 ở VLAN40 khi bàn giao, DMZ-WEB trên FW Gi0/2 và PC-OUT trên T02. SRV-INFRA và DMZ-WEB chạy HTTP qua OpenRC trên bản restore. Dịch vụ DHCP/DNS/NTP/Syslog thuộc Sprint 7. [Policy Sprint 5](security/security-policy.md).
 
 Khi chốt mỗi quyết định, ghi phương án, lý do, yêu cầu image, cổng/IP liên quan, failure cases và story tiếp nhận. Chưa cấp thêm VIP ngoài bảng IP v1.0 trong lần chỉnh sửa docs này.
 

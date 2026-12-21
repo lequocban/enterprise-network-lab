@@ -640,6 +640,8 @@ show ip route bgp
 
 # Sprint 5 — Network Security, ACL, NAT và DMZ
 
+**Sprint 5/INT-05: CLOSED WITH FOLLOW-UPS, 21/12/2026.** Đã kiểm ACL Campus, PAT, HTTP DMZ, failover và khôi phục lab riêng. Sprint 6 tiếp nhận baseline đã qua cold reboot. [Báo cáo chốt và bàn giao](sprint-reports/sprint-05-report.md) · [Biên bản restore](test-results/sprint-05-cp7-validation.md).
+
 ## EPIC-NET-04 — Network Security
 
 ## Kiến thức cần học
